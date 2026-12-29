@@ -1,4 +1,4 @@
-# Ariel Studio
+# Aria Studio
 
 保留開發說明、版本紀錄與測試清單。網站入口仍在根目錄。
 

@@ -1,8 +1,8 @@
-# Ariel Studio 專案現況
+# Aria Studio 專案現況
 
 [線上排課](https://kierenchen.github.io/ariel-studio/) · [維護指南](./AGENTS.md) · [下一階段](./ROADMAP.md)
 
-Ariel Studio 協助瑜珈老師從選體式、安排時間一路到授課計時。設計重點是能保留一組喜歡的串聯，調整局部動作，並看見左右換邊和時間變化。
+Aria Studio 協助瑜珈老師從選體式、安排時間一路到授課計時。設計重點是能保留一組喜歡的串聯，調整局部動作，並看見左右換邊和時間變化。
 
 ## 目前可用的功能
 

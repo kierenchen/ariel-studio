@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ariel Studio · 瑜珈編課</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aria Studio · 瑜珈編課</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f7f2;color:#213e33;font:15px/1.55 "Microsoft JhengHei",sans-serif;--green:#21543f;--line:#dee4dc;--mint:#e7efe5;--clay:#b65e3b}
 h1,h2,h3,p{margin:0}h1,h2,.brand{font-family:Georgia,"Noto Serif TC","PMingLiU",serif}h1{font-size:clamp(24px,2vw,34px);letter-spacing:.02em}h2{font-size:23px}h3{font-size:16px}
@@ -119,7 +119,7 @@ function change(fn){undo.push(clone(course));if(undo.length>60)undo.shift();redo
 function restore(a,b){if(a.length){b.push(course);course=a.pop();save();render()}}
 function openCourse(c){change(()=>{course=clone(c);stage=c.parts.length===3?1:2;group=0});$('editor').scrollTop=0;closeBox()}
 const opts=(a,v)=>a.map((s,i)=>`<option value="${i}" ${i==v?'selected':''}>${esc(s)}</option>`).join('')
-const logo=`<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#b96f50" stroke-width="1.65"><path d="M20 33Q5 22 20 5Q35 22 20 33ZM20 33Q3 33 2 15Q9 15 13 20M20 33Q37 33 38 15Q31 15 27 20M9 35Q20 31 31 35"/></svg>Ariel Studio</div>`
+const logo=`<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#b96f50" stroke-width="1.65"><path d="M20 33Q5 22 20 5Q35 22 20 33ZM20 33Q3 33 2 15Q9 15 13 20M20 33Q37 33 38 15Q31 15 27 20M9 35Q20 31 31 35"/></svg>Aria Studio</div>`
 $('top').innerHTML=`${logo}<nav><button onclick="shelf()">我的課程</button><button onclick="browse()">體式庫</button><button onclick="wizard()">✧ 智慧排課</button><button class="active" onclick="settings()">自由排課</button></nav><div class="row"><small class="save" id="status"></small><button class="primary" onclick="teach()">▷ 開始授課</button></div>`
 $('library').innerHTML=`<div class="head"><h2>體式庫</h2><button class="flat accent" id="fav" onclick="this.classList.toggle('active');library()">♡ 收藏</button></div><div class="search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><path d="M13 13L18 18"/></svg><input id="q" placeholder="搜尋體式、英文或梵文" oninput="library()"></div><div class="row"><select id="dif" onchange="library()">${opts(['難度',...levels.slice(0,3)],0)}</select><select id="tag" onchange="library()">${opts(['種類',...new Set(poses.flatMap(p=>p.tags))],0)}</select></div><div id="count" style="margin-top:12px"></div><div id="results" class="grid lib"></div>`
 function library(){
@@ -210,14 +210,14 @@ function shelf(){
 box('我的課程',`<div class="head sub"><small>保存在這個瀏覽器</small><button class="flat accent" onclick="archive()">儲存目前草稿</button></div>${db.list.map((c,i)=>`<div class="box"><h3>${esc(c.name)}</h3><small>${types[c.t]} · ${fmt(total(c))}</small><div class="end"><button class="flat accent" onclick="removeSaved(${i})">刪除</button><button onclick="openCourse({...db.list[${i}],id:uid()})">複製編輯</button><button class="primary" onclick="openCourse(db.list[${i}])">開啟</button></div></div>`).join('')||'<div class="box">尚未收藏課程。草稿會自動保留，存入後可分別管理多堂課。</div>'}<hr><div class="row"><button onclick="backup()">匯出備份</button><button onclick="$('upload').click()">匯入備份</button><input type="file" hidden id="upload" accept=".json" onchange="loadBackup(this.files[0])"></div>`)
 }
 function removeSaved(i){if(confirm('確定刪除此儲存版本？')){db.list.splice(i,1);save();shelf()}}
-function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Ariel-Studio.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='Aria-Studio.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 async function loadBackup(file){
 if(!file)return
 try{let b=JSON.parse(await file.text()),num=(x,n)=>Number.isInteger(x)&&x>=0&&x<n
 if(!b.fav.every(i=>num(i,poses.length))||![b.current,...b.list].every(c=>typeof c.name==='string'&&num(c.t,6)&&num(c.m,901)&&num(c.d,4)&&c.d&&[3,5].includes(c.parts.length)&&c.parts.every(p=>['靜心調息','暖身','主要活動','平衡淨化舒展','放鬆舒展','大休息與靜坐'].includes(p.n)&&num(p.goal,54001)&&p.gs.length&&p.gs.every(g=>g.items.every(x=>num(x.i,poses.length)&&num(x.s,54001)&&x.s)))))throw Error()
 if(!confirm('以備份取代目前草稿、收藏與課程？'))return
 db=b;course=b.current;stage=group=0;undo=[];redo=[];save();closeBox();library();render()
-}catch{alert('無法讀取，請選擇 Ariel Studio 匯出的 JSON 備份。')}
+}catch{alert('無法讀取，請選擇 Aria Studio 匯出的 JSON 備份。')}
 }
 let queue=[],idx=0,left=0,timer=0,until,full=false
 function teach(){queue=sequence(course);if(!queue.length)return toast('請先加入動作');$('teach').hidden=false;step(0)}

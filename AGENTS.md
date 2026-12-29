@@ -1,4 +1,4 @@
-# Ariel Studio 維護指南
+# Aria Studio 維護指南
 
 適用於 `kierenchen/ariel-studio` 全部檔案。以繁體中文與維護者溝通，用實際的備課、試教和授課情境解釋變更。
 
